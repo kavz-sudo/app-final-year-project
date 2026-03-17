@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Reports</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1976d2, #42a5f5, #bbdefb);
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+    .card-custom {
+      background: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 950px;
+    }
+    h3 {
+      color: #1565c0;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      color: #0d47a1;
+      font-weight: 600;
+      margin-top: 25px;
+      border-bottom: 2px solid #90caf9;
+      padding-bottom: 6px;
+    }
+    .patient-group {
+      margin-bottom: 25px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: #f5f9ff;
+    }
+    .patient-name {
+      font-weight: bold;
+      color: #1565c0;
+      font-size: 1.1rem;
+    }
+    .btn-custom {
+      border-radius: 25px;
+      font-weight: 500;
+      padding: 5px 15px;
+      transition: 0.2s;
+    }
+    .btn-custom:hover {
+      transform: scale(1.05);
+    }
+    .no-reports {
+      color: #999;
+      font-style: italic;
+      text-align: center;
+    }
+    .search-box {
+      margin-bottom: 15px;
+    }
+  </style>
+  <script>
+    // 🔎 Simple search filter
+    function filterReports(inputId, sectionClass) {
+      const filter = document.getElementById(inputId).value.toLowerCase();
+      const sections = document.querySelectorAll("." + sectionClass + " .patient-group");
+      sections.forEach(section => {
+        const text = section.textContent.toLowerCase();
+        section.style.display = text.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+<div class="card-custom">
+  <h3>📂 Patient Reports</h3>
+
+  <!-- Normal Reports -->
+  <div>
+    <h5 class="section-title">✅ Normal & All Patients</h5>
+    <input type="text" id="searchNormal" class="form-control search-box"
+           placeholder="🔍 Search by patient name..."
+           onkeyup="filterReports('searchNormal', 'normal-section')">
+
+    <div class="normal-section">
+      {% if patient_reports %}
+        {% for patient, reports in patient_reports.items() %}
+        <div class="patient-group">
+          <div class="patient-name">{{ patient }}</div>
+          <div class="mt-2">
+            {% for report in reports %}
+            <a href="{{ url_for('serve_report', folder='patient_records/' + patient, filename=report) }}"
+               class="btn btn-primary btn-sm btn-custom" target="_blank">
+              📄 {{ report }}
+            </a>
+
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-reports">No patient reports found.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Emergency Reports -->
+  <div>
+    <h5 class="section-title text-danger">⚠️ Emergency Patients</h5>
+    <input type="text" id="searchEmergency" class="form-control search-box"
+           placeholder="🔍 Search by patient name..."
+           onkeyup="filterReports('searchEmergency', 'emergency-section')">
+
+    <div class="emergency-section">
+      {% if emergency_reports %}
+        {% for patient, reports in emergency_reports.items() %}
+        <div class="patient-group border-danger">
+          <div class="patient-name text-danger">{{ patient }}</div>
+          <div class="mt-2">
+            {% for report in reports %}
+            <a href="{{ url_for('serve_report', folder='emergency_records/' + patient, filename=report) }}"
+               class="btn btn-danger btn-sm btn-custom" target="_blank">
+              📄 {{ report }}
+            </a>
+
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-reports">No emergency reports found.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-4">
+    <a href="{{ url_for('main_menu') }}" class="btn btn-secondary btn-custom">⬅ Back to Main Menu</a>
+  </div>
+</div>
+</body>
+</html>

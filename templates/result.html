@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagnosis Report</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #b3d9ff, #e6f2ff);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .report-container {
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 1000px;
+    }
+    .section-title {
+      color: #003366;
+      font-weight: 700;
+      margin-top: 20px;
+      border-bottom: 3px solid #b3d9ff;
+      padding-bottom: 5px;
+    }
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      margin-top: 20px;
+    }
+    .img-card {
+      background: #f7fbff;
+      border: 1.5px solid #cce0ff;
+      border-radius: 15px;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .img-card:hover {
+      transform: scale(1.02);
+    }
+    .img-card img {
+      width: 100%;
+      max-width: 200px;
+      height: 180px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .table th {
+      background-color: #cce0ff;
+      color: #00264d;
+    }
+    .final-diagnosis {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 30px;
+    }
+    .btn-custom {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+    .btn-custom:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container report-container">
+    <div class="text-center mb-4">
+      <h2>🧾 Diagnosis Report</h2>
+    </div>
+
+    <!-- Patient Details -->
+    <h4 class="section-title">Patient Details</h4>
+    <p><strong>Name:</strong> {{ patient.name }}</p>
+    <p><strong>Age:</strong> {{ patient.age }}</p>
+    <p><strong>Gender:</strong> {{ patient.gender }}</p>
+
+    <!-- Captured Images -->
+    <h4 class="section-title">Captured Images</h4>
+    <div class="image-grid">
+      {% for part, path in image_paths.items() %}
+        <div class="img-card">
+          <img src="{{ url_for('static', filename=path.split('static/')[-1]) }}" alt="{{ part }}">
+          <div class="mt-2 fw-bold text-primary">{{ part.capitalize() }}</div>
+        </div>
+      {% else %}
+        <p class="text-center text-muted">No images available.</p>
+      {% endfor %}
+    </div>
+
+    <!-- Analysis Results -->
+    <h4 class="section-title">Analysis Results</h4>
+    <table class="table table-bordered text-center align-middle">
+      <thead>
+        <tr>
+          <th>Body Part</th>
+          <th>Result</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if predictions %}
+          {% for part, label, conf in predictions %}
+            <tr>
+              <td>{{ part.capitalize() }}</td>
+              <td>{{ label }}</td>
+              <td>{{ "%.2f"|format(conf * 100) }}%</td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="3" class="text-muted">No data available.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <!-- Final Diagnosis -->
+    <div class="final-diagnosis">
+      <h4>Final Diagnosis:</h4>
+      {% if final_diagnosis == "Low" %}
+        <span class="text-success">🟢  Maintain Health</span>
+      {% elif final_diagnosis == "Moderate" %}
+        <span class="text-warning">🟠  Consult Doctor</span>
+      {% elif final_diagnosis == "High" %}
+        <span class="text-danger">🔴  Immediate Attention Required</span>
+      {% else %}
+        <span class="text-muted">{{ final_diagnosis }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Food Recommendations -->
+    <h4 class="section-title">Food Recommendations</h4>
+    {% if final_labels %}
+      <ul>
+        {% for deficiency in final_labels %}
+          <li><strong>{{ deficiency }}:</strong> {{ ', '.join(food_recommendations.get(deficiency, [])) }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-success">No deficiencies detected. Maintain a balanced diet.</p>
+    {% endif %}
+
+    <!-- Buttons -->
+    <div class="text-center mt-4">
+      <a href="{{ url_for('patient_info') }}" class="btn btn-success btn-custom">➕ Next Patient</a>
+      <a href="{{ url_for('main_menu') }}" class="btn btn-primary btn-custom">🏠 Main Menu</a>
+    </div>
+  </div>
+</body>
+</html>

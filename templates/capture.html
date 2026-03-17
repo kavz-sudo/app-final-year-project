@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Capture {{ stage.capitalize() }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .check-empty { color: #ccc; font-size: 1.5rem; }
+    .check-green { color: green; font-size: 1.5rem; }
+    .check-red { color: red; font-size: 1.5rem; }
+  </style>
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <h3 class="text-primary text-center mb-3">Capture {{ stage.capitalize() }}</h3>
+
+    <!-- Camera Preview -->
+    <div class="border rounded bg-dark text-center mb-3" style="height:300px;">
+      <img src="{{ url_for('video_feed') }}" class="img-fluid rounded" style="max-height:300px;">
+    </div>
+
+    <!-- Capture Controls -->
+    <form method="POST" class="text-center">
+      <button type="submit" name="action" value="capture" class="btn btn-success me-2">
+        <i class="bi bi-camera"></i> Capture
+      </button>
+      <button type="submit" name="action" value="retake" class="btn btn-warning me-2">
+        <i class="bi bi-arrow-counterclockwise"></i> Retake
+      </button>
+      <button type="submit" name="action" value="next" class="btn btn-primary">
+        <i class="bi bi-arrow-right-circle"></i> Next
+      </button>
+    </form>
+
+    <!-- Progress Tracker with Checkboxes -->
+    <div class="mt-4 text-center">
+      <h5 class="mb-3">Progress</h5>
+      <span>
+        Eyes: 
+        {% if captured['eyes'] == True %}
+          <i class="bi bi-check-square-fill check-green"></i>
+        {% elif captured['eyes'] == "retake" %}
+          <i class="bi bi-x-square-fill check-red"></i>
+        {% else %}
+          <i class="bi bi-square check-empty"></i>
+        {% endif %}
+      </span>
+      &nbsp;&nbsp;
+      <span>
+        Skin: 
+        {% if captured['skin'] == True %}
+          <i class="bi bi-check-square-fill check-green"></i>
+        {% elif captured['skin'] == "retake" %}
+          <i class="bi bi-x-square-fill check-red"></i>
+        {% else %}
+          <i class="bi bi-square check-empty"></i>
+        {% endif %}
+      </span>
+      &nbsp;&nbsp;
+      <span>
+        Tongue: 
+        {% if captured['tongue'] == True %}
+          <i class="bi bi-check-square-fill check-green"></i>
+        {% elif captured['tongue'] == "retake" %}
+          <i class="bi bi-x-square-fill check-red"></i>
+        {% else %}
+          <i class="bi bi-square check-empty"></i>
+        {% endif %}
+      </span>
+      &nbsp;&nbsp;
+      <span>
+        Nail: 
+        {% if captured['nail'] == True %}
+          <i class="bi bi-check-square-fill check-green"></i>
+        {% elif captured['nail'] == "retake" %}
+          <i class="bi bi-x-square-fill check-red"></i>
+        {% else %}
+          <i class="bi bi-square check-empty"></i>
+        {% endif %}
+      </span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

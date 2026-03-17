@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Main Menu - Medical Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 0;
+      overflow-x: hidden;
+      position: relative;
+
+      /* Lighter blue gradient + contour pattern */
+      background: linear-gradient(135deg, #1976d2, #42a5f5, #bbdefb);
+      background-attachment: fixed;
+      background-size: cover;
+      background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cpath d='M100 300 Q250 100 400 300 T700 300' stroke='white' stroke-width='2' fill='none' opacity='0.07'/%3E%3Cpath d='M100 500 Q250 300 400 500 T700 500' stroke='white' stroke-width='2' fill='none' opacity='0.07'/%3E%3Cpath d='M100 700 Q250 500 400 700 T700 700' stroke='white' stroke-width='2' fill='none' opacity='0.07'/%3E%3Cpath d='M200 200 Q350 400 500 200 T800 200' stroke='white' stroke-width='1.5' fill='none' opacity='0.05'/%3E%3Cpath d='M200 600 Q350 800 500 600 T800 600' stroke='white' stroke-width='1.5' fill='none' opacity='0.05'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, #1976d2, #42a5f5, #bbdefb);
+    }
+
+    .container {
+      max-width: 900px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .dashboard-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .dashboard-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-icon {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: #1565c0;
+    }
+    h2 {
+      font-weight: bold;
+      color: #ffffff;
+    }
+    p.text-muted {
+      color: #e3f2fd !important;
+    }
+
+    .btn-custom {
+      border-radius: 25px;
+      font-weight: bold;
+      padding: 8px 24px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+      transition: 0.2s;
+    }
+    .btn-custom:hover {
+      transform: scale(1.05);
+    }
+
+    .top-card {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    footer {
+      background: #1565c0;
+      color: #e3f2fd;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.9rem;
+      z-index: 2;
+      position: relative;
+      margin-top: auto;
+    }
+
+    /* Floating Medical Bubbles */
+    .bubbles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubbles span {
+      position: absolute;
+      bottom: -100px;
+      display: block;
+      border-radius: 50%;
+      background: rgba(173, 216, 230, 0.4); /* lighter blue bubbles */
+      animation: rise 20s linear infinite;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+<!-- Floating Bubbles -->
+<div class="bubbles">
+  <span style="left:10%; width:20px; height:20px; animation-delay:0s; animation-duration:18s;"></span>
+  <span style="left:25%; width:40px; height:40px; animation-delay:5s; animation-duration:25s;"></span>
+  <span style="left:50%; width:15px; height:15px; animation-delay:2s; animation-duration:20s;"></span>
+  <span style="left:70%; width:60px; height:60px; animation-delay:8s; animation-duration:30s;"></span>
+  <span style="left:85%; width:25px; height:25px; animation-delay:3s; animation-duration:22s;"></span>
+  <span style="left:40%; width:80px; height:80px; animation-delay:10s; animation-duration:35s;"></span>
+</div>
+
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h2>🏥 Doctor Dashboard</h2>
+    <p class="text-muted">Vitamin Deficiency Detection System</p>
+  </div>
+
+  <!-- Top Center: Start Diagnosis -->
+  <div class="top-card mb-5">
+    <form action="/patient-info">
+      <div class="dashboard-card text-center">
+        <div class="menu-icon"><i class="bi bi-person-plus"></i></div>
+        <h4>Start Patient Diagnosis</h4>
+        <button type="submit" class="btn btn-primary btn-custom mt-3">Begin</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Bottom Row: View Reports + Logout -->
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-5">
+      <form action="/view-reports">
+        <div class="dashboard-card text-center">
+          <div class="menu-icon"><i class="bi bi-folder2-open"></i></div>
+          <h5>View Reports</h5>
+          <button type="submit" class="btn btn-info btn-custom mt-3">Open</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-md-5">
+      <form action="/logout" method="post">
+        <div class="dashboard-card text-center">
+          <div class="menu-icon"><i class="bi bi-box-arrow-right"></i></div>
+          <h5>Logout</h5>
+          <button type="submit" class="btn btn-danger btn-custom mt-3">Exit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  © 2025 Vitamin Deficiency Detection System | Designed for Doctors
+</footer>
+</body>
+</html>
